@@ -115,20 +115,16 @@ Jira screenshots are located in [`docs/EN/jira`](docs/EN/jira).
 
 ## ⚠️ Challenges & Decisions
 
-**Challenge 1 — Who scans the QR code: student or cook?**
-Initially I designed the system so the cook scans the student's QR code. But after building the wireframes I realized the mobile app has a Scan button on the student side — meaning the student initiates the payment. The final decision: the cook generates a QR code on the web interface, and the student scans it with the mobile app. This is more intuitive — the student controls their own payment, and it works even if the cook's scanner is unavailable.
-
-**Challenge 2 — Storing balance in the Student table**
+**Challenge 1 — Storing balance in the Student table**
 I decided to store balance directly in the `Student` table for simplicity. The tradeoff is that balance must always be updated atomically with the transaction record to prevent inconsistency. In a production system this would be handled with database transactions to prevent race conditions.
 
-**Challenge 3 — Scope of the MVP**
+**Challenge 2 — Scope of the MVP**
 Online balance top-up was initially considered for the MVP. After analyzing the process I moved it out of scope because it requires payment gateway integration — a separate technical concern. The MVP focuses on the payment flow at the cafeteria, not the funding flow. In the MVP the balance is funded only from the student's scholarship, credited monthly by the university scholarship system (BR-06).
 
 ---
 
 ## 📚 Lessons Learned
 
-- The process flow changed significantly during the project — starting with "cook scans" and ending with "student scans". This taught me that wireframes and documentation must stay in sync, and that process decisions affect the entire artifact set.
 - Writing NFRs with rationale forces you to think about real user impact. "3 clicks" is not an arbitrary number — it directly affects queue speed and how many students can be served during a short lunch break.
 - Test cases are easier to write after use cases are done — the alternative flows in UC-01 directly map to the test cases for insufficient balance and invalid QR.
 
