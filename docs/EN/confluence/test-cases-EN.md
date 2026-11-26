@@ -53,6 +53,23 @@
 
 ---
 
+### TC-AUTH-04 — Student login with student code
+
+| Field | Description |
+|-------|-------------|
+| **ID** | TC-AUTH-04 |
+| **Name** | Student logs in to the mobile app with student code |
+| **Precondition** | Student is registered and active |
+
+**Steps:**
+1. Open the mobile app
+2. Enter a valid student code
+3. Tap "Login"
+
+**Expected Result:** Student is logged in and sees the home screen with balance. With an invalid code an error message is shown
+
+---
+
 ## QR Code
 
 ### TC-QR-01 — Scan valid QR code
@@ -61,12 +78,12 @@
 |-------|-------------|
 | **ID** | TC-QR-01 |
 | **Name** | Scan valid student QR code |
-| **Precondition** | Cook is logged in. Student has a valid QR code |
+| **Precondition** | Cook is logged in. Student is logged in to the mobile app |
 
 **Steps:**
-1. Student shows QR code at the counter
-2. Cook scans the QR code
-3. System searches for student in the database
+1. Cook generates QR-code
+2. Student scans QR-code
+3. System identifies student
 
 **Expected Result:** Student profile is displayed — name, group, balance
 
@@ -81,11 +98,27 @@
 | **Precondition** | Cook is logged in |
 
 **Steps:**
-1. Student shows damaged or wrong QR code
-2. Cook scans the QR code
-3. System cannot find student
+1. Cook generates QR-code
+2. Student scans invalid QR-code
+3. System cannot identify student
 
 **Expected Result:** Error message is displayed — "Invalid QR code". System returns to scan screen
+
+---
+
+### TC-QR-03 — Inactive student scans QR code
+
+| Field | Description |
+|-------|-------------|
+| **ID** | TC-QR-03 |
+| **Name** | Inactive student cannot pay |
+| **Precondition** | Cook is logged in. Student is marked as inactive by the administrator |
+
+**Steps:**
+1. Cook generates QR-code
+2. Inactive student scans QR-code
+
+**Expected Result:** Error message is displayed — "Account is inactive". Student profile is not shown to the cook. No order can be created (BR-05)
 
 ---
 
@@ -100,15 +133,16 @@
 | **Precondition** | Cook is logged in. Student balance is sufficient |
 
 **Steps:**
-1. Student shows QR code
-2. Cook scans QR code — student profile appears
-3. Cook asks student what they want to order
-4. Cook selects meals and quantity on the website
-5. System calculates total price
-6. Cook clicks "Confirm order"
-7. System checks student balance
-8. System deducts money from balance
-9. Cook gives food to student
+1. Cook generates QR-code
+2. Student scans QR-code
+3. Student profile appears
+4. Cook asks student what they want to order
+5. Cook selects meals and quantity on the website
+6. System calculates total price
+7. Cook clicks "Confirm order"
+8. System checks student balance
+9. System deducts money from balance
+10. Cook gives food to student
 
 **Expected Result:** Order is created. Balance is updated. Success message is displayed
 
@@ -123,12 +157,13 @@
 | **Precondition** | Cook is logged in. Student balance is less than order total |
 
 **Steps:**
-1. Student shows QR code
-2. Cook scans QR code — student profile appears
-3. Cook selects meals
-4. Cook clicks "Confirm order"
-5. System checks student balance
-6. Balance is not enough
+1. Cook generates QR-code
+2. Student scans QR-code
+3. Student profile appears
+4. Cook selects meals
+5. Cook clicks "Confirm order"
+6. System checks student balance
+7. Balance is not enough
 
 **Expected Result:** Error message is displayed — "Insufficient funds". Order is not created. Balance is not changed
 

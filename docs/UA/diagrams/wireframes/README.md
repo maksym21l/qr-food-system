@@ -1,4 +1,4 @@
-# Wireframes Flow — QR Lunch Ordering System
+# Wireframes Flow — QR Food System
 
 This folder contains wireframes that show the screen sequence of the system.
 
@@ -14,7 +14,7 @@ Below is the exact order of screens during real usage.
 
 2. Login  
    → `Log in.png`  
-   Student enters student number and logs in.
+   Student enters student code and logs in.
 
 3. Student Home (mobile)  
    → `Home page.png`  

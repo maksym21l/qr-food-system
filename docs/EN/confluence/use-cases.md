@@ -9,8 +9,8 @@
 | Use Case ID | UC-01 |
 | Use Case Name | Cafeteria Order Processing via QR |
 | Primary Actor | Cook |
-| Secondary Actors | Student, System |
-| Scope | QR Lunch Ordering System |
+| Secondary Actors | Student |
+| Scope | QR Food System |
 | Level | User Goal |
 
 ---
@@ -25,36 +25,40 @@ Identify the student, create a meal order, deduct funds from the student balance
 
 - Cook is authenticated in the system
 - Menu is available for ordering
-- Student is registered in the database
-- Student has a unique QR-code
+- Student is registered in the system and active
+- Student is logged in to the mobile app (with student code)
 
 ---
 
 # Trigger
 
-The student scans a QR-code at the cafeteria counter, after which the system opens the student profile on the cook’s screen.
+The cook generates a QR-code in the web interface.
+The student scans the QR-code using the mobile app,
+after which the system opens the student profile
+on the cook's screen.
 
 ---
 
 # Main Success Scenario
 
-1. Student scans QR-code
-2. System finds student profile
-3. Student information is displayed to the cook:
+1. Cook generates QR-code in the web interface
+2. Student scans QR-code using mobile app
+3. System finds student profile
+4. Student information is displayed to the cook:
    - full name
    - group
    - balance
-4. Student tells desired meals to the cook
-5. Cook selects meals and quantity in the web interface
-6. System automatically calculates total order amount
-7. Cook confirms the order
-8. System validates student balance
-9. System deducts funds from student account
-10. System creates transaction
-11. System stores transaction in database
-12. System displays successful payment message
-13. System updates student balance
-14. Cook serves lunch to the student
+5. Student tells desired meals to the cook
+6. Cook selects meals and quantity in the web interface
+7. System automatically calculates total order amount
+8. Cook confirms the order
+9. System validates student balance
+10. System deducts funds from student account
+11. System creates transaction
+12. System stores transaction in database
+13. System displays successful payment message
+14. Student sees the updated balance in the mobile app
+15. Cook serves lunch to the student
 
 ---
 
@@ -115,7 +119,7 @@ Insufficient funds
 
 ## A4 — Invalid QR-code
 
-1. System cannot read QR-code
+1. QR-code is invalid, expired or already used (BR-07)
 2. Message is displayed:
 
 ```text
@@ -123,6 +127,20 @@ Invalid QR-code
 ```
 
 3. System returns user to QR scanning step
+
+---
+
+## A5 — Inactive Student
+
+1. Student scans the QR-code
+2. System finds that the student is marked as inactive (BR-05)
+3. Message is displayed:
+
+```text
+Account is inactive
+```
+
+4. Student profile is not shown to the cook, process ends
 
 ---
 

@@ -12,9 +12,9 @@
 
 ### NFR-02 — Reliability
 
-**Requirement:** System uptime must be 95% or higher.
+**Requirement:** System availability must be at least 99% during cafeteria working hours (08:00–17:00).
 
-**Why:** If the system is unavailable during lunch hours, the cafeteria cannot serve students at all. 95% uptime means the system can be down no more than 1.2 hours per day on average. The cafeteria depends entirely on the system working during peak hours.
+**Why:** If the system is unavailable during lunch hours, the cafeteria cannot serve students at all. 99% of 9 working hours means no more than about 5 minutes of downtime per day. A lower target such as 95% would allow up to 27 minutes — enough to lose a whole lunch break. The cafeteria depends entirely on the system working during peak hours.
 
 ---
 
@@ -36,6 +36,6 @@
 
 ### NFR-05 — Usability
 
-**Requirement:** The cook must be able to complete a full order in 3 clicks or less.
+**Requirement:** The cook must be able to complete a typical order (1–2 meals) in 3 clicks or less: select meal(s) → confirm.
 
 **Why:** More clicks means more time per student. With 3 clicks the cook can serve students quickly, the queue moves faster, and students are not late for class. If the interface required 10 clicks, the cook could get confused, make mistakes, and the whole process would slow down significantly. The system must be simple enough to use without training.
